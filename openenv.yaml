@@ -1,0 +1,65 @@
+# OpenEnv Manifest — Smart Traffic Signal Control
+# Required by the OpenEnv framework and hackathon evaluator
+
+metadata:
+  name: "Smart Traffic Signal Control"
+  version: "1.0.0"
+  description: "Optimizes traffic flow at a 4-way intersection with yellow-phase switch penalties."
+  author: "Paragi"
+  license: "MIT"
+  tags: ["reinforcement-learning", "traffic-optimization", "openenv"]
+
+environment:
+  class: "environment.SmartTrafficEnv"
+  server: "server.py"
+  difficulty_levels: ["easy", "medium", "hard"]
+  max_steps: 100
+
+spaces:
+  observation_space:
+    type: "box"
+    shape: [5]
+    low: 0
+    high: 20
+    description: "Vehicle counts for 4 lanes + current green lane index."
+
+  action_space:
+    type: "discrete"
+    n: 4
+    description: "Index of the lane that receives the green signal (0-3)."
+
+reward:
+  type: "normalized"
+  range: [0.0, 1.0]
+  formula: "1.0 - (total_cars / 80)"
+  description: "1.0 = no congestion, 0.0 = all lanes at max capacity."
+
+tasks:
+  - name: "easy"
+    description: "Low traffic density (arrival probability 0.1)"
+    grader:
+      type: "average_reward"
+      range: [0.0, 1.0]
+  - name: "medium"
+    description: "Moderate traffic density (arrival probability 0.3)"
+    grader:
+      type: "average_reward"
+      range: [0.0, 1.0]
+  - name: "hard"
+    description: "Heavy traffic density (arrival probability 0.6)"
+    grader:
+      type: "average_reward"
+      range: [0.0, 1.0]
+
+deployment:
+  runtime: "python3.10"
+  entry_point: "inference.py"
+  server_entry_point: "server.py"
+  docker:
+    image: "python:3.10-slim"
+    ports: [7860]
+
+variables:
+  API_BASE_URL: "The API endpoint for the LLM"
+  MODEL_NAME: "The model identifier to use for inference"
+  HF_TOKEN: "Your Hugging Face / API key"
