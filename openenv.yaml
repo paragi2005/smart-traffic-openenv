@@ -8,8 +8,9 @@ metadata:
   tags: ["reinforcement-learning", "traffic-optimization", "openenv"]
 
 environment:
-  class: "environment.SmartTrafficEnv"
-  server: "server.py"
+  class: "server.environment.SmartTrafficEnv"
+  server: "server/app.py"
+  server_entry_point: "server.app:main"
   difficulty_levels: ["easy", "medium", "hard"]
   max_steps: 100
 

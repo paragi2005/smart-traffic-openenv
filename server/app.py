@@ -8,8 +8,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 from typing import List, Optional
-from environment import SmartTrafficEnv
-from models import TrafficObservation, TrafficState
+from .environment import SmartTrafficEnv
+from .models import TrafficObservation, TrafficState
 
 app = FastAPI(
     title="Smart Traffic Signal Control — OpenEnv",
@@ -420,6 +420,9 @@ def grade(rewards: List[float]):
     return {"score": score}
 
 
-if __name__ == "__main__":
+def main():
     port = int(os.environ.get("PORT", 7860))
-    uvicorn.run("server:app", host="0.0.0.0", port=port, reload=False)
+    uvicorn.run("server.app:app", host="0.0.0.0", port=port, reload=False)
+
+if __name__ == "__main__":
+    main()

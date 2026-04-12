@@ -26,7 +26,11 @@ dependencies = [
     "uvicorn>=0.23.0",
     "requests>=2.28.0",
     "openai>=1.0.0",
+    "openenv-core>=0.2.0",
 ]
+
+[project.scripts]
+openenv-server = "server.app:main"
 
 [project.urls]
 "Homepage" = "https://huggingface.co/spaces/smart-traffic-signal-control"
