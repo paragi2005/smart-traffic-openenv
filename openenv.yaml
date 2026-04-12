@@ -1,10 +1,8 @@
-# OpenEnv Manifest — Smart Traffic Signal Control
-# Required by the OpenEnv framework and hackathon evaluator
-
+# OpenEnv Manifest
 metadata:
   name: "Smart Traffic Signal Control"
   version: "1.0.0"
-  description: "Optimizes traffic flow at a 4-way intersection with yellow-phase switch penalties."
+  description: "Optimizes traffic flow at a 4-way intersection."
   author: "Paragi"
   license: "MIT"
   tags: ["reinforcement-learning", "traffic-optimization", "openenv"]
@@ -21,32 +19,31 @@ spaces:
     shape: [5]
     low: 0
     high: 20
-    description: "Vehicle counts for 4 lanes + current green lane index."
+    description: "Vehicle counts per lane + green signal index."
 
   action_space:
     type: "discrete"
     n: 4
-    description: "Index of the lane that receives the green signal (0-3)."
+    description: "Index of the lane to receive the green signal (0-3)."
 
 reward:
   type: "normalized"
   range: [0.0, 1.0]
   formula: "1.0 - (total_cars / 80)"
-  description: "1.0 = no congestion, 0.0 = all lanes at max capacity."
 
 tasks:
   - name: "easy"
-    description: "Low traffic density (arrival probability 0.1)"
+    description: "Low traffic"
     grader:
       type: "average_reward"
       range: [0.0, 1.0]
   - name: "medium"
-    description: "Moderate traffic density (arrival probability 0.3)"
+    description: "Moderate traffic"
     grader:
       type: "average_reward"
       range: [0.0, 1.0]
   - name: "hard"
-    description: "Heavy traffic density (arrival probability 0.6)"
+    description: "Heavy traffic"
     grader:
       type: "average_reward"
       range: [0.0, 1.0]
@@ -60,6 +57,6 @@ deployment:
     ports: [7860]
 
 variables:
-  API_BASE_URL: "The API endpoint for the LLM"
-  MODEL_NAME: "The model identifier to use for inference"
-  HF_TOKEN: "Your Hugging Face / API key"
+  API_BASE_URL: "URL for the LLM API"
+  MODEL_NAME: "LLM model identifier"
+  HF_TOKEN: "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"

@@ -3,17 +3,8 @@ import numpy as np
 
 class SmartTrafficEnv:
     """
-    Smart Traffic Signal Control Environment for OpenEnv.
-    Optimizes traffic flow at a 4-way intersection.
-
-    Tasks (difficulty levels):
-      - easy:   Low traffic (arrival_prob=0.1)
-      - medium: Moderate traffic (arrival_prob=0.3)
-      - hard:   Heavy traffic (arrival_prob=0.6)
-
-    Reward: Normalized to 0.0–1.0 where
-      1.0 = zero congestion (all lanes empty)
-      0.0 = maximum congestion (all lanes full)
+    Traffic intersection simulation for OpenEnv.
+    Controls a 4-way intersection (North, South, East, West).
     """
 
     TASKS = ["easy", "medium", "hard"]

@@ -1,8 +1,68 @@
-# Smart Traffic Signal Control — OpenEnv
+---
+title: Smart Traffic Signal Control
+emoji: 🚦
+sdk: docker
+app_port: 7860
+---
 
-A production-ready OpenEnv environment for AI-driven traffic signal optimization at a 4-way intersection.
+# Smart Traffic Signal Control
 
-Built for the **Meta PyTorch OpenEnv Hackathon** with full spec compliance.
+A simulation of a 4-way traffic intersection for training and evaluating AI agents. This project follows the OpenEnv specification to provide a standardized interface for RL and LLM agents.
+
+## Core Features
+*   **Intersection Logic**: 4-way intersection with vehicle arrival probabilities.
+*   **Yellow Phase**: Logic that penalizes rapid signal switching.
+*   **OpenEnv Protocol**: HTTP API with `/reset`, `/step`, and `/state` endpoints.
+*   **Multi-Task**: Includes `easy`, `medium`, and `hard` traffic scenarios.
+*   **Monitoring**: Built-in dashboard for local debugging.
+
+## Local Setup
+1.  Install dependencies:
+    ```bash
+    pip install -r requirements.txt
+    ```
+2.  Start the environment server:
+    ```bash
+    python server.py
+    ```
+3.  Run the inference agent (separate terminal):
+    ```bash
+    python inference.py
+    ```
+
+## Environment Specs
+
+### Observations
+A vector of 5 values: `[North_Count, South_Count, East_Count, West_Count, Current_Green_Index]`.
+
+### Actions
+Discrete(4): The index of the lane to give the green light (0-3).
+
+### Rewards
+Reward is calculated as: `1.0 - (total_cars / 80)`.
+*   A perfectly clear intersection gives a reward of 1.0.
+*   Total congestion (80+ cars) results in 0.0 reward.
+
+### Tasks
+| Task | Arrival Rate | Description |
+| :--- | :--- | :--- |
+| easy | 0.1 | Low traffic density |
+| medium | 0.3 | Normal urban traffic |
+| hard | 0.6 | Peak hour congestion |
+
+## Submission Details (Hackathon)
+1.  Deploy to Hugging Face Spaces (Docker SDK).
+2.  Configure environment variables in the Space settings:
+    *   `API_BASE_URL`: LLM endpoint.
+    *   `MODEL_NAME`: Target model.
+    *   `HF_TOKEN`: API key.
+
+## Project Files
+*   `environment.py`: Main intersection simulation logic.
+*   `models.py`: Data models for API communication.
+*   `server.py`: FastAPI server implementation.
+*   `inference.py`: Baseline agent script.
+*   `openenv.yaml`: Environment metadata.
 
 ---
 
@@ -90,7 +150,7 @@ Each task uses `average_reward` grading — the mean reward across all steps in 
 ### Required Environment Variables (set in HF Space settings)
 - `API_BASE_URL` — LLM API endpoint
 - `MODEL_NAME` — Model identifier
-- `HF_TOKEN` — Your HF API key
+- `HF_TOKEN` — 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
 
 ---
 

@@ -1,6 +1,5 @@
 """
-Typed models for the Smart Traffic Signal Control OpenEnv environment.
-Uses dataclasses for type-safe serialization over HTTP.
+Data models for the traffic control environment.
 """
 from dataclasses import dataclass, field, asdict
 from typing import List
